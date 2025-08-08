@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kang Film</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6881903056221433"
+     crossorigin="anonymous"></script>
+     
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: #f0f0f0; color: #0f0f0f; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .kangfilm-logo-text { color: #E50914; }
+        .channel-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+        .video-thumbnail { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; }
+        .video-card { background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); cursor: pointer; }
+        .bottom-nav-icon { font-size: 1.25rem; }
+        .bottom-nav-text { font-size: 0.65rem; line-height: 1; }
+        .create-button-icon { font-size: 2.2rem; color: #0f0f0f; }
+        .nav-active i, .nav-active span { color: #E50914; }
+        #floating-widget { position: fixed; bottom: 80px; right: 20px; z-index: 999; background-color: #25D366; width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); display: flex; align-items: center; justify-content: center; animation: bounce-animation 2.5s infinite ease-in-out; transition: transform 0.2s ease-in-out; cursor: pointer; }
+        #floating-widget:hover { transform: scale(1.1); animation-play-state: paused; }
+        #floating-widget svg { width: 32px; height: 32px; fill: white; }
+        @keyframes bounce-animation { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+        #contact-form-container { display: none; position: fixed; z-index: 1000; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 500px; height: auto; overflow: auto; background-color: rgba(255,255,255,0.95); padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-radius: 10px; }
+        #contact-form-container .form-content h2 { margin: 0 0 10px; color: #333; text-align: center; }
+        #contact-form-container .form-content p { margin: 0 0 15px; color: #666; font-size: 14px; line-height: 1.5; text-align: center; }
+        #contact-form-container form { display: flex; flex-direction: column; }
+        #contact-form-container label { margin-bottom: 5px; font-weight: bold; color: #555; }
+        #contact-form-container input, #contact-form-container textarea { padding: 10px; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px; font-size: 14px; }
+        #contact-form-container textarea { resize: vertical; }
+        #contact-form-container button { background-color: #007BFF; color: white; padding: 12px; border-radius: 5px; cursor: pointer; font-size: 14px; transition: background-color 0.3s ease; }
+        #contact-form-container button:hover { background-color: #0056b3; }
+        #contact-form-container #close-form { position: absolute; top: 10px; right: 15px; font-size: 28px; color: #aaa; cursor: pointer; line-height: 1; }
+        #contact-form-container #close-form:hover { color: #333; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Widget Mengapung -->
+    <a href="#request" id="floating-widget" aria-label="Request Film">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zM223.9 439.6c-33.8 0-66.3-8.8-94.3-25.1l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </a>
+
+    <!-- Widget Kontak -->
+    <div id="contact-form-container">
+        <div class="form-content">
+            <span id="close-form">×</span>
+            <h2>Request Film</h2>
+            <p>Punya film favorit yang belum ada di sini? Beri tahu kami!</p>
+            <form id="contact-form">
+                <label for="name">Nama:</label>
+                <input type="text" id="name" name="name" placeholder="Nama Anda" required />
+                <label for="message">Judul Film:</label>
+                <textarea id="message" name="message" placeholder="Ketik judul film yang Anda inginkan" rows="4" required></textarea>
+                <button type="submit">Kirim Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main View -->
+    <div id="main-view" class="flex flex-col min-h-screen">
+        <header class="bg-white p-3 flex items-center justify-between sticky top-0 z-10 border-b border-gray-200">
+            <div class="flex items-center space-x-2">
+                <i id="menu-hamburger-icon" class="fas fa-bars text-xl text-gray-700 cursor-pointer"></i>
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjr_4OpNPuClaSP2VFn1aElYm5tbukN5lhUoJ8u89zKmHHeO_TtgQrhvfN52bqz2liiL0D0FRoL-eoSuuYKQkyhWbLFyuZ9VVCYUiqwW_Di7IC2JcYkbRDUyJYvlYkHZcmEqIa4gT0Zgjdowq96djCfLTztTKc1YHVApzGluKLClbf4l8AKeMtFkrS3t0Y/s4089/aifaceswap-output%20(2).png" alt="Kang Film Logo" class="h-8 w-8 rounded-full">
+                <span id="header-title" class="font-bold text-xl kangfilm-logo-text">KANG FILM</span>
+            </div>
+        </header>
+        <main class="flex-grow container mx-auto px-0 py-0 sm:px-4 sm:py-6 mb-16 sm:mb-0">
+             <div id="ad-container-main" class="my-4 flex justify-center"></div>
+             <div id="video-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 p-4 sm:p-0"></div>
+            <div id="koleksi-list" class="hidden p-4"></div>
+        </main>
+        <nav class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-2 flex justify-around items-center sm:hidden z-10">
+            <a href="#beranda" id="nav-beranda" class="flex flex-col items-center text-gray-800 hover:text-red-600 nav-active"><i class="fas fa-home bottom-nav-icon"></i><span class="bottom-nav-text">Beranda</span></a>
+            <a href="#populer" id="nav-populer" class="flex flex-col items-center text-gray-800 hover:text-red-600"><i class="fas fa-fire bottom-nav-icon"></i><span class="bottom-nav-text">Populer</span></a>
+            <a href="#" id="nav-unggah" class="flex flex-col items-center text-gray-800 hover:text-red-600 -mt-2"><i class="fas fa-search create-button-icon"></i><span class="bottom-nav-text mt-1">Cari</span></a>
+            <a href="#tersimpan" id="nav-tersimpan" class="flex flex-col items-center text-gray-800 hover:text-red-600"><i class="fas fa-bookmark bottom-nav-icon"></i><span class="bottom-nav-text">Tersimpan</span></a>
+            <a href="#koleksi" id="nav-koleksi" class="flex flex-col items-center text-gray-800 hover:text-red-600"><i class="fas fa-folder bottom-nav-icon"></i><span class="bottom-nav-text">Koleksi</span></a>
+        </nav>
+    </div>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="hidden fixed inset-0 bg-black bg-opacity-75 flex pt-12 justify-center z-50">
+        <div class="w-full max-w-md bg-white rounded-lg p-4 h-min">
+            <div class="flex justify-between items-center mb-4"><h2 class="text-xl font-bold">Cari Film</h2><button id="close-search-overlay" class="text-2xl font-bold">×</button></div>
+            <div class="flex"><input type="text" id="mobile-search-input" placeholder="Masukkan judul atau kategori..." class="w-full p-3 rounded-l-md border border-gray-300"><button id="mobile-search-button" class="bg-blue-600 text-white p-3 rounded-r-md font-semibold hover:bg-blue-700">Cari</button></div>
+        </div>
+    </div>
+
+    <!-- Main Menu Modal -->
+    <div id="main-menu-modal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex justify-end z-50">
+        <div class="bg-white w-64 h-full shadow-lg flex flex-col">
+            <div class="p-4 border-b border-gray-200 flex items-center space-x-2"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjr_4OpNPuClaSP2VFn1aElYm5tbukN5lhUoJ8u89zKmHHeO_TtgQrhvfN52bqz2liiL0D0FRoL-eoSuuYKQkyhWbLFyuZ9VVCYUiqwW_Di7IC2JcYkbRDUyJYvlYkHZcmEqIa4gT0Zgjdowq96djCfLTztTKc1YHVApzGluKLClbf4l8AKeMtFkrS3t0Y/s4089/aifaceswap-output%20(2).png" alt="Kang Film Logo" class="h-8 w-8 rounded-full"><span class="font-bold text-xl kangfilm-logo-text">KANG FILM</span></div>
+            <nav class="flex-grow p-4 space-y-2">
+                <a href="#" id="menu-about" class="block p-2 rounded-md hover:bg-gray-100"><i class="fas fa-info-circle mr-3"></i> About</a>
+                <a href="#request" id="menu-contact" class="block p-2 rounded-md hover:bg-gray-100"><i class="fas fa-headset mr-3"></i> Kontak</a>
+                <a href="#" id="menu-disclaimer" class="block p-2 rounded-md hover:bg-gray-100"><i class="fas fa-exclamation-triangle mr-3"></i> Disclaimer</a>
+                <a href="#" id="menu-privacy" class="block p-2 rounded-md hover:bg-gray-100"><i class="fas fa-shield-alt mr-3"></i> Privacy Policy</a>
+            </nav>
+            <div class="p-4 border-t border-gray-200"><button id="close-main-menu-modal" class="w-full bg-gray-200 text-gray-800 p-2 rounded-md font-semibold hover:bg-gray-300">Tutup</button></div>
+        </div>
+    </div>
+
+    <!-- Content Modal -->
+    <div id="content-modal-overlay" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+        <div class="bg-white p-6 rounded-lg shadow-xl w-11/12 max-w-2xl h-5/6 overflow-y-auto no-scrollbar relative flex flex-col">
+            <h2 id="content-modal-title" class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2"></h2>
+            <div id="content-modal-text" class="text-gray-700 flex-grow text-sm leading-relaxed"></div>
+            <div class="mt-6 flex justify-end"><button id="close-content-modal" class="bg-blue-600 text-white px-4 py-2 rounded-md font-semibold hover:bg-blue-700">Tutup</button></div>
+        </div>
+    </div>
+
+    <!-- Watch Film Page View -->
+    <div id="watch-film-view" class="hidden flex flex-col min-h-screen bg-gray-900 text-white">
+        <header class="bg-gray-800 p-3 flex items-center justify-between sticky top-0 z-10 border-b border-gray-700">
+            <button id="back-to-main-from-watch" class="text-gray-400 hover:text-white text-xl"><i class="fas fa-arrow-left"></i></button>
+            <span id="watch-film-header-title" class="font-bold text-lg flex-grow text-center mr-8 line-clamp-1"></span>
+        </header>
+        <main class="flex-grow container mx-auto px-0 pb-6">
+            <div class="w-full">
+                <div class="bg-black"><iframe id="film-player-iframe" class="w-full h-56 sm:h-96" allowfullscreen="" frameborder="0" scrolling="no" src="xxxxx"></iframe></div>
+                <div class="p-4 bg-gray-800">
+                    <h2 id="watch-film-title" class="text-xl font-bold mb-2"></h2>
+                    <p class="text-gray-400 text-sm mb-1"><span id="watch-film-views"></span> tayangan • <span id="watch-film-upload-time"></span></p>
+                    <div class="flex items-center justify-end mt-4 mb-4 border-b border-gray-700 pb-4">
+                        <div class="flex space-x-4 text-gray-400">
+                             <div class="text-center"><button id="save-button" class="focus:outline-none hover:text-yellow-400"><i class="far fa-bookmark text-lg"></i></button><div class="text-xs mt-1"><span id="watch-film-saves">0</span></div></div>
+                             <div class="text-center"><button id="like-button" class="focus:outline-none hover:text-blue-400"><i class="far fa-thumbs-up text-lg"></i></button><div class="text-xs mt-1"><span id="watch-film-likes">0</span></div></div>
+                        </div>
+                    </div>
+                    <div class="mt-4"><h3 class="text-lg font-semibold text-white mb-2">Deskripsi</h3><p id="watch-film-description" class="text-gray-300 text-sm leading-relaxed"></p></div>
+                    <div class="mt-4 pt-4 border-t border-gray-700"><h3 class="text-lg font-semibold text-white mb-2">Kategori</h3><div id="watch-film-categories" class="flex flex-wrap gap-2"></div></div>
+                </div>
+                <div id="ad-container-watch" class="my-6 flex justify-center"></div>
+                <div class="px-4 mt-4"><h3 class="text-lg font-semibold text-white mb-4">Film Lainnya</h3><div id="related-videos-list" class="space-y-3"></div></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Admin Views -->
+    <div id="admin-login-view" class="hidden fixed inset-0 bg-gray-900 flex items-center justify-center z-40">
+        <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md mx-4">
+            <h2 class="text-3xl font-bold text-center mb-6 text-gray-800">Login Admin</h2>
+            <form id="admin-login-form" class="space-y-4">
+                <div><label for="username" class="block text-sm font-medium">Email</label><input type="email" id="username" class="w-full p-3 rounded-md border border-gray-300" required></div>
+                <div><label for="password" class="block text-sm font-medium">Password</label><input type="password" id="password" class="w-full p-3 rounded-md border border-gray-300" required></div>
+                <p id="login-error-message" class="text-red-500 text-sm text-center hidden">Email atau password salah.</p>
+                <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-md font-semibold hover:bg-blue-700">Login</button>
+                <button type="button" id="back-to-home" class="w-full bg-gray-300 text-gray-800 p-3 rounded-md font-semibold hover:bg-gray-400">Kembali</button>
+            </form>
+        </div>
+    </div>
+    <div id="admin-dashboard-view" class="hidden fixed top-0 right-0 h-full w-full sm:w-96 bg-gray-900 bg-opacity-95 text-white p-6 shadow-xl z-30 overflow-y-auto no-scrollbar">
+        <div class="flex justify-between items-center mb-6"><h3 class="text-3xl font-bold text-blue-300">Dashboard</h3><button id="admin-logout-button" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium">Logout</button></div>
+        <div class="bg-gray-800 p-5 rounded-lg shadow-md mb-8">
+            <h4 id="form-title" class="text-xl font-semibold mb-4">Tambah Film Baru</h4>
+            <form id="video-form" class="space-y-4">
+                <input type="hidden" id="video-id">
+                <div><label for="video-title" class="block text-sm font-medium">Judul</label><input type="text" id="video-title" class="w-full p-3 rounded-md bg-gray-700 border-gray-600 text-white" required></div>
+                <div><label for="video-embed-url" class="block text-sm font-medium">Kode Video</label><input type="text" id="video-embed-url" class="w-full p-3 rounded-md bg-gray-700 border-gray-600 text-white" required></div>
+                <div><label for="video-thumbnail" class="block text-sm font-medium">URL Thumbnail</label><input type="text" id="video-thumbnail" class="w-full p-3 rounded-md bg-gray-700 border-gray-600 text-white" required></div>
+                <div><label for="video-kategori" class="block text-sm font-medium">Hashtag</label><input type="text" id="video-kategori" class="w-full p-3 rounded-md bg-gray-700 border-gray-600 text-white" placeholder="Contoh: #bioskop #horor" required></div>
+                <div><label for="video-description" class="block text-sm font-medium">Deskripsi</label><textarea id="video-description" class="w-full p-3 rounded-md bg-gray-700 border-gray-600 text-white h-24"></textarea></div>
+                <button type="submit" class="w-full bg-blue-600 text-white p-3 rounded-md font-semibold hover:bg-blue-700"><span id="submit-button-text">Tambah Film</span></button>
+                <button type="button" id="cancel-edit" class="w-full bg-gray-600 text-white p-3 rounded-md font-semibold hover:bg-gray-700 hidden">Batal</button>
+            </form>
+        </div>
+        <div class="bg-gray-800 p-5 rounded-lg shadow-md"><h4 class="text-xl font-semibold mb-4">Daftar Film</h4><ul id="admin-video-list" class="space-y-4"></ul></div>
+    </div>
+
+    <!-- Tambahkan SDK Firebase (Versi Kompatibilitas) -->
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-auth-compat.js"></script>
+
+    <script>
+        // =================================================================================
+        // == KONFIGURASI FIREBASE ANDA TELAH DITEMPELKAN DI SINI ==
+        // =================================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyB1xthkr37AGBiNxULsgLVTqO8xWBanW00",
+            authDomain: "kangfilm-402bc.firebaseapp.com",
+            projectId: "kangfilm-402bc",
+            storageBucket: "kangfilm-402bc.appspot.com",
+            messagingSenderId: "1042547490372",
+            appId: "1:1042547490372:web:d19c8c92592240475c4611",
+            measurementId: "G-0BM35M0SDW"
+        };
+        // =================================================================================
+
+        // Inisialisasi Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        const filmsCollection = db.collection('films');
+
+        const SAVED_FILMS_KEY = 'kangFilmSaved';
+
+        const mainView = document.getElementById('main-view');
+        const adminLoginView = document.getElementById('admin-login-view');
+        const adminDashboardView = document.getElementById('admin-dashboard-view');
+        const watchFilmView = document.getElementById('watch-film-view');
+        const videoListDiv = document.getElementById('video-list');
+        const mainMenuModal = document.getElementById('main-menu-modal');
+        const contentModalOverlay = document.getElementById('content-modal-overlay');
+        const contactFormContainer = document.getElementById('contact-form-container');
+
+        let allFilms = [];
+        
+        const contentData = {
+            about: { title: 'Tentang Kang Film', text: `<p class="mb-4"><strong>Kang Film</strong> adalah platform streaming film independen yang didedikasikan untuk memberikan pengalaman menonton terbaik bagi para pecinta film di seluruh Indonesia.</p><p class="mb-4">Misi kami adalah menjadi sumber hiburan utama dengan menyediakan akses mudah ke berbagai genre film, mulai dari film blockbuster terbaru hingga karya-karya klasik yang tak lekang oleh waktu.</p><p>Kami percaya bahwa film adalah media yang kuat untuk bercerita, menginspirasi, dan menyatukan. Selamat menikmati koleksi kami!</p>` },
+            privacy: { title: 'Kebijakan Privasi', text: `<h4 class="font-bold mb-2">1. Informasi yang Kami Kumpulkan</h4><p class="mb-4">Kami mengumpulkan informasi yang Anda berikan saat berinteraksi dengan situs kami, seperti data analitik anonim melalui cookie untuk meningkatkan pengalaman pengguna.</p><h4 class="font-bold mb-2">2. Penggunaan Cookie</h4><p class="mb-4">Situs kami menggunakan cookie untuk menyimpan preferensi Anda (seperti film yang disimpan) dan untuk melayani iklan yang relevan melalui Google AdSense.</p><h4 class="font-bold mb-2">3. Keamanan Data</h4><p class="mb-4">Kami berkomitmen untuk melindungi data Anda. Namun, tidak ada metode transmisi melalui internet yang 100% aman.</p><h4 class="font-bold mb-2">4. Tautan Pihak Ketiga</h4><p>Situs ini berisi tautan ke situs lain. Kami tidak bertanggung jawab atas praktik privasi dari situs pihak ketiga tersebut.</p>` },
+            disclaimer: { title: 'Disclaimer (Sanggahan)', text: `<p class="mb-4"><strong>Kang Film</strong> tidak menyimpan file film apa pun di server kami sendiri. Situs ini hanya berisi tautan-tautan yang disematkan (embedded links) dari berbagai sumber pihak ketiga yang tersedia secara bebas di internet (seperti Doodstream, Streamtape, dll.).</p><p class="mb-4">Kami tidak bertanggung jawab atas keakuratan, kepatuhan, hak cipta, legalitas, kesusilaan, atau aspek lain dari konten situs pihak ketiga tersebut. Jika Anda memiliki masalah hukum, silakan hubungi pemilik file media atau situs host yang bersangkutan.</p><p>Semua merek dagang, logo, dan gambar adalah milik dari pemiliknya masing-masing yang sah.</p>` }
+        };
+        
+        async function fetchAllFilms() {
+            try {
+                const snapshot = await filmsCollection.where('type', '==', 'film').orderBy('uploadTime', 'desc').get();
+                allFilms = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                return allFilms;
+            } catch (error) {
+                console.error("Error fetching films:", error);
+                videoListDiv.innerHTML = `<p class="text-center text-red-500 mt-8 text-lg">Gagal memuat film. Pastikan aturan keamanan Firestore sudah benar.</p>`;
+                return [];
+            }
+        }
+
+        function formatViews(num) {
+            num = num || 0;
+            if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')} Jt`;
+            if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')} Rb`;
+            return num;
+        }
+
+        function generateStatCount(views, factor) {
+            views = views || 0;
+            if (views < 10) return Math.floor(Math.random() * 10);
+            const baseCount = Math.floor(views / factor);
+            const randomComponent = Math.floor(Math.random() * (views / (factor * 2)));
+            return formatViews(baseCount + randomComponent);
+        }
+
+        function renderVideos(filmsToRender) {
+            videoListDiv.innerHTML = '';
+            document.getElementById('koleksi-list').classList.add('hidden');
+            videoListDiv.classList.remove('hidden');
+            if (!filmsToRender || filmsToRender.length === 0) { videoListDiv.innerHTML = '<p class="text-center text-gray-600 mt-8 text-lg">Tidak ada film yang ditemukan. Anda bisa request film melalui tombol chat.</p>'; return; }
+            filmsToRender.forEach(film => {
+                videoListDiv.innerHTML += `<div class="video-card mb-4 sm:mb-0" onclick="window.location.hash = '#/watch?id=${film.id}'"><img src="${film.thumbnail}" alt="${film.title}" class="video-thumbnail" onerror="this.onerror=null;this.src='https://placehold.co/400x225/cccccc/000000?text=Error';"><div class="p-3 flex items-start space-x-3"><img src="${film.channelAvatar}" alt="${film.channel} Logo" class="channel-avatar"><div class="flex-grow"><h3 class="font-semibold text-base mb-1 line-clamp-2">${film.title}</h3><p class="text-gray-600 text-sm">${film.channel}</p><p class="text-gray-500 text-xs">${formatViews(film.views)} tayangan</p></div><button class="text-gray-600 hover:text-gray-900 focus:outline-none"><i class="fas fa-ellipsis-v text-lg"></i></button></div></div>`;
+            });
+        }
+        
+        async function handleRouting() {
+            const hash = window.location.hash || '#beranda';
+            const isAdminLoggedIn = !!auth.currentUser;
+
+            [mainView, adminLoginView, adminDashboardView, watchFilmView, mainMenuModal, contentModalOverlay, contactFormContainer].forEach(v => v.style.display = 'none');
+            hideAd('ad-container-main'); hideAd('ad-container-watch');
+            document.getElementById('film-player-iframe').src = '';
+
+            if (hash.startsWith('#/watch?id=')) {
+                showView('watch-film-view');
+                const filmId = new URLSearchParams(hash.split('?')[1]).get('id');
+                await renderWatchPage(filmId);
+                setActiveNav('');
+            } else if (hash.startsWith('#koleksi/')) {
+                showView('main-view');
+                const hashtag = decodeURIComponent(hash.substring('#koleksi/'.length));
+                document.getElementById('header-title').textContent = `Kategori: ${hashtag}`;
+                renderVideos(allFilms.filter(film => (film.kategori || '').includes(hashtag)));
+                showAd('ad-container-main');
+                setActiveNav('#koleksi');
+            } else if (hash === '#admin') {
+                if (isAdminLoggedIn) {
+                    showView('admin-dashboard-view');
+                    renderAdminVideoList();
+                } else {
+                    showView('admin-login-view');
+                }
+                setActiveNav('');
+            } else if (hash === '#request') {
+                showView('main-view');
+                showView('contact-form-container');
+                setActiveNav(null);
+            }
+             else {
+                showView('main-view');
+                setActiveNav(hash);
+                const headerTitle = document.getElementById('header-title');
+                switch (hash) {
+                    case '#populer': headerTitle.textContent = 'Film Populer'; renderVideos([...allFilms].sort((a, b) => (b.views || 0) - (a.views || 0))); showAd('ad-container-main'); break;
+                    case '#tersimpan': headerTitle.textContent = 'Film Tersimpan'; renderVideos(allFilms.filter(film => getSavedFilmIds().includes(film.id))); showAd('ad-container-main'); break;
+                    case '#koleksi': headerTitle.textContent = 'Koleksi'; renderKoleksi(); showAd('ad-container-main'); break;
+                    default: if (hash !== '#beranda' && hash !== '') window.location.hash = '#beranda'; headerTitle.textContent = 'KANG FILM'; renderVideos(allFilms); showAd('ad-container-main'); break;
+                }
+            }
+        }
+        
+        async function renderWatchPage(filmId) {
+            try {
+                const filmRef = filmsCollection.doc(filmId);
+                await filmRef.update({ views: firebase.firestore.FieldValue.increment(1) });
+                const doc = await filmRef.get();
+
+                if (!doc.exists) { window.location.hash = '#beranda'; return; }
+                const film = { id: doc.id, ...doc.data() };
+                
+                const uploadDate = film.uploadTime && film.uploadTime.toDate ? film.uploadTime.toDate() : new Date();
+
+                document.getElementById('watch-film-header-title').textContent = film.title;
+                document.getElementById('watch-film-title').textContent = film.title;
+                document.getElementById('watch-film-views').textContent = formatViews(film.views);
+                document.getElementById('watch-film-upload-time').textContent = uploadDate.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('watch-film-description').textContent = film.description;
+
+                const likeButton = document.getElementById('like-button');
+                likeButton.classList.remove('text-blue-400');
+                likeButton.querySelector('i').classList.replace('fas', 'far');
+                likeButton.onclick = () => {
+                    likeButton.classList.toggle('text-blue-400');
+                    likeButton.querySelector('i').classList.toggle('far');
+                    likeButton.querySelector('i').classList.toggle('fas');
+                };
+
+                document.getElementById('watch-film-likes').textContent = generateStatCount(film.views, 15);
+                document.getElementById('watch-film-saves').textContent = generateStatCount(film.views, 40);
+
+                const saveButton = document.getElementById('save-button');
+                updateSaveButtonState(film.id);
+                saveButton.onclick = () => toggleSaveFilm(film.id);
+
+                const categoriesDiv = document.getElementById('watch-film-categories');
+                categoriesDiv.innerHTML = (film.kategori || '').split(' ').filter(Boolean).map(tag => `<span class="bg-gray-700 text-gray-300 px-3 py-1 rounded-full text-xs cursor-pointer hover:bg-gray-600" onclick="window.location.hash='#koleksi/${encodeURIComponent(tag)}'">${tag}</span>`).join('');
+                
+                fixDoodstreamEmbed(document.getElementById('film-player-iframe'), film.embedUrl);
+                showAd('ad-container-watch');
+                renderRelatedVideos(film.id);
+            } catch (error) {
+                console.error("Gagal memuat halaman film:", error);
+                window.location.hash = '#beranda';
+            }
+        }
+
+        function renderRelatedVideos(currentFilmId) {
+            const listContainer = document.getElementById('related-videos-list');
+            listContainer.innerHTML = '';
+            const otherFilms = allFilms.filter(f => f.id !== currentFilmId);
+            for (let i = otherFilms.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [otherFilms[i], otherFilms[j]] = [otherFilms[j], otherFilms[i]]; }
+            const relatedToShow = otherFilms.slice(0, 5);
+            relatedToShow.forEach(film => {
+                listContainer.innerHTML += `<div class="flex items-start space-x-3 cursor-pointer" onclick="window.location.hash = '#/watch?id=${film.id}'"><img src="${film.thumbnail}" alt="${film.title}" class="w-40 h-24 object-cover rounded-lg" onerror="this.onerror=null;this.src='https://placehold.co/160x96/cccccc/000000?text=Error';"><div class="flex-grow"><h4 class="text-white font-semibold text-sm line-clamp-2">${film.title}</h4><p class="text-gray-400 text-xs mt-1">${film.channel}</p><p class="text-gray-500 text-xs">${formatViews(film.views)} tayangan</p></div></div>`;
+            });
+        }
+        
+        function fixDoodstreamEmbed(iframe, code) { iframe.src = (code && code.length > 5 && !code.includes('/')) ? `https://vvide0.com/e/${code}` : code; }
+        function showView(viewId) { const view = document.getElementById(viewId); if(view) view.style.display = 'block'; }
+        function showAd(id) { const c = document.getElementById(id); if(c) { c.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6881903056221433" data-ad-slot="6378831159" data-ad-format="auto" data-full-width-responsive="true"></ins>`; try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { console.error(e); }}}
+        function hideAd(id) { const c = document.getElementById(id); if(c) c.innerHTML = ''; }
+        function getSavedFilmIds() { return JSON.parse(localStorage.getItem(SAVED_FILMS_KEY)) || []; }
+        function toggleSaveFilm(id) { let ids = getSavedFilmIds(); const idx = ids.indexOf(id); if (idx > -1) ids.splice(idx, 1); else ids.push(id); localStorage.setItem(SAVED_FILMS_KEY, JSON.stringify(ids)); updateSaveButtonState(id); }
+        function updateSaveButtonState(id) { const btn = document.getElementById('save-button'); if (!btn) return; if (getSavedFilmIds().includes(id)) { btn.querySelector('i').classList.replace('far', 'fas'); btn.classList.add('text-yellow-400'); } else { btn.querySelector('i').classList.replace('fas', 'far'); btn.classList.remove('text-yellow-400'); } }
+        function renderKoleksi() { const div = document.getElementById('koleksi-list'); videoListDiv.classList.add('hidden'); div.classList.remove('hidden'); div.innerHTML = ''; const tags = [...new Set(allFilms.flatMap(f => (f.kategori || '').split(' ').filter(Boolean)))].sort(); tags.forEach(tag => { div.innerHTML += `<div class="bg-white p-4 rounded-lg shadow-md mb-3 cursor-pointer hover:bg-gray-100" onclick="window.location.hash='#koleksi/${encodeURIComponent(tag)}'"><h3 class="text-lg font-semibold text-gray-800">${tag}</h3></div>`; }); }
+        function renderAdminVideoList() { const ul = document.getElementById('admin-video-list'); ul.innerHTML = ''; [...allFilms].sort((a,b) => (b.uploadTime?.toDate() || 0) - (a.uploadTime?.toDate() || 0)).forEach(f => { ul.innerHTML += `<li class="bg-gray-700 p-4 rounded-md flex justify-between items-center"><span class="font-medium text-white flex-grow mr-4 line-clamp-1">${f.title}</span><div class="flex space-x-2"><button onclick="editVideo('${f.id}')" class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-md text-sm"><i class="fas fa-edit"></i></button><button onclick="deleteVideo('${f.id}')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-md text-sm"><i class="fas fa-trash-alt"></i></button></div></li>`; }); }
+        function setActiveNav(hash) { document.querySelectorAll('nav a[id^="nav-"]').forEach(l => l.classList.remove('nav-active')); const activeLink = document.querySelector(`nav a[href="${hash}"]`); if (activeLink) activeLink.classList.add('nav-active'); else if (hash === '' || hash === '#beranda') document.getElementById('nav-beranda').classList.add('nav-active'); }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            auth.onAuthStateChanged(async user => {
+                // Fetch films only once on initial load or if the list is empty
+                if (allFilms.length === 0) { 
+                   await fetchAllFilms();
+                }
+                // Always re-render the view based on auth state
+                handleRouting();
+            });
+
+            window.addEventListener('hashchange', handleRouting);
+            
+            const searchOverlay = document.getElementById('search-overlay');
+            const mobileSearchInput = document.getElementById('mobile-search-input');
+            const adminLoginForm = document.getElementById('admin-login-form');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+
+            document.getElementById('menu-hamburger-icon').addEventListener('click', () => { showView('main-menu-modal'); mainMenuModal.style.display = 'flex'; });
+            document.getElementById('close-main-menu-modal').addEventListener('click', () => mainMenuModal.style.display = 'none');
+            mainMenuModal.addEventListener('click', e => { if (e.target === mainMenuModal) mainMenuModal.style.display = 'none'; });
+            const showContentModal = topic => { const data = contentData[topic]; if (data) { mainMenuModal.style.display = 'none'; document.getElementById('content-modal-title').innerHTML = data.title; document.getElementById('content-modal-text').innerHTML = data.text; showView('content-modal-overlay'); contentModalOverlay.style.display = 'flex'; }};
+            document.getElementById('menu-about').addEventListener('click', e => { e.preventDefault(); showContentModal('about'); });
+            document.getElementById('menu-contact').addEventListener('click', e => { e.preventDefault(); window.location.hash = '#request'; });
+            document.getElementById('menu-disclaimer').addEventListener('click', e => { e.preventDefault(); showContentModal('disclaimer'); });
+            document.getElementById('menu-privacy').addEventListener('click', e => { e.preventDefault(); showContentModal('privacy'); });
+            document.getElementById('close-content-modal').addEventListener('click', () => contentModalOverlay.style.display = 'none');
+            contentModalOverlay.addEventListener('click', e => { if (e.target === contentModalOverlay) contentModalOverlay.style.display = 'none'; });
+            document.getElementById('back-to-main-from-watch').addEventListener('click', () => window.history.back());
+            
+            document.getElementById('nav-unggah').addEventListener('click', e => { e.preventDefault(); searchOverlay.style.display = 'flex'; mobileSearchInput.focus(); });
+            document.getElementById('close-search-overlay').addEventListener('click', () => searchOverlay.style.display = 'none');
+            document.getElementById('mobile-search-button').addEventListener('click', () => {
+                const query = mobileSearchInput.value.toLowerCase();
+                const filtered = allFilms.filter(f => f.title.toLowerCase().includes(query) || (f.kategori || '').toLowerCase().includes(query));
+                window.location.hash = '#beranda';
+                document.getElementById('header-title').textContent = `Pencarian: "${mobileSearchInput.value}"`;
+                renderVideos(filtered);
+                searchOverlay.style.display = 'none'; mobileSearchInput.value = '';
+            });
+
+            document.getElementById('close-form').addEventListener('click', () => { contactFormContainer.style.display = 'none'; if(window.location.hash === '#request') window.history.back(); });
+            document.getElementById('contact-form').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const message = document.getElementById('message').value;
+                const botToken = '7280027956:AAG7TDgH6v22fkfN4PfkvfPXUZEG4o2th2A';
+                const chatId = '6468643791';
+                const text = `Request Film Baru!\n\nNama: ${name}\nJudul Film: ${message}`;
+                const telegramApiUrl = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(text)}`;
+                try {
+                    const response = await fetch(telegramApiUrl, { method: 'POST' });
+                    if (response.ok) {
+                        alert('Request berhasil dikirim! Terima kasih.');
+                        e.target.reset();
+                        contactFormContainer.style.display = 'none';
+                        if(window.location.hash === '#request') window.history.back();
+                    } else { throw new Error('Gagal mengirim.'); }
+                } catch (error) { alert('Terjadi kesalahan. Coba lagi nanti.'); }
+            });
+            
+            adminLoginForm.addEventListener('submit', async e => {
+                e.preventDefault();
+                const email = usernameInput.value;
+                const password = passwordInput.value;
+                const errorMessage = document.getElementById('login-error-message');
+                errorMessage.classList.add('hidden'); // Hide on new attempt
+                try {
+                    await auth.signInWithEmailAndPassword(email, password);
+                    // onAuthStateChanged will handle the redirect
+                } catch (error) {
+                    errorMessage.textContent = "Email atau password salah.";
+                    errorMessage.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('admin-logout-button').addEventListener('click', () => { auth.signOut(); });
+            document.getElementById('back-to-home').addEventListener('click', () => window.location.hash = '#beranda');
+            
+            document.getElementById('video-form').addEventListener('submit', async e => {
+                e.preventDefault();
+                const filmId = document.getElementById('video-id').value;
+                const filmData = {
+                    title: document.getElementById('video-title').value,
+                    embedUrl: document.getElementById('video-embed-url').value,
+                    thumbnail: document.getElementById('video-thumbnail').value,
+                    kategori: document.getElementById('video-kategori').value,
+                    description: document.getElementById('video-description').value,
+                    channel: "KangFilm",
+                    channelAvatar: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjr_4OpNPuClaSP2VFn1aElYm5tbukN5lhUoJ8u89zKmHHeO_TtgQrhvfN52bqz2liiL0D0FRoL-eoSuuYKQkyhWbLFyuZ9VVCYUiqwW_Di7IC2JcYkbRDUyJYvlYkHZcmEqIa4gT0Zgjdowq96djCfLTztTKc1YHVApzGluKLClbf4l8AKeMtFkrS3t0Y/s4089/aifaceswap-output%20(2).png",
+                    type: 'film'
+                };
+
+                try {
+                    if (filmId) {
+                        await filmsCollection.doc(filmId).update(filmData);
+                        alert('Film berhasil diperbarui');
+                    } else {
+                        filmData.uploadTime = firebase.firestore.FieldValue.serverTimestamp();
+                        filmData.views = 0;
+                        await filmsCollection.add(filmData);
+                        alert('Film berhasil ditambahkan');
+                    }
+                    e.target.reset(); document.getElementById('video-id').value = '';
+                    document.getElementById('form-title').textContent = 'Tambah Film Baru'; document.getElementById('submit-button-text').textContent = 'Tambah Film';
+                    document.getElementById('cancel-edit').classList.add('hidden');
+                    await fetchAllFilms(); 
+                    renderAdminVideoList();
+                } catch (error) {
+                    console.error("Error saving film: ", error);
+                    alert('Gagal menyimpan: ' + error.message);
+                }
+            });
+
+            window.editVideo = id => {
+                const f = allFilms.find(film => film.id === id);
+                if (f) {
+                    document.getElementById('video-id').value = f.id; document.getElementById('video-title').value = f.title;
+                    document.getElementById('video-embed-url').value = f.embedUrl; document.getElementById('video-thumbnail').value = f.thumbnail;
+                    document.getElementById('video-kategori').value = f.kategori; document.getElementById('video-description').value = f.description;
+                    document.getElementById('form-title').textContent = 'Edit Film'; document.getElementById('submit-button-text').textContent = 'Simpan Perubahan';
+                    document.getElementById('cancel-edit').classList.remove('hidden');
+                    adminDashboardView.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            };
+            
+            window.deleteVideo = async id => {
+                if (confirm('Yakin ingin menghapus film ini?')) {
+                    try {
+                        await filmsCollection.doc(id).delete();
+                        alert('Film berhasil dihapus');
+                        await fetchAllFilms();
+                        renderAdminVideoList();
+                        renderVideos(allFilms); // Also update the main view
+                    } catch (error) {
+                        console.error("Error deleting film: ", error);
+                        alert('Gagal menghapus: ' + error.message);
+                    }
+                }
+            };
+            
+            document.getElementById('cancel-edit').addEventListener('click', () => {
+                document.getElementById('video-form').reset(); document.getElementById('video-id').value = '';
+                document.getElementById('form-title').textContent = 'Tambah Film Baru'; document.getElementById('submit-button-text').textContent = 'Tambah Video';
+                document.getElementById('cancel-edit').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
